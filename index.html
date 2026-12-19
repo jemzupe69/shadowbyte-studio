@@ -95,7 +95,9 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
 fetch("assets/ambasador-open-source.webp.b64")
   .then(response => { if (!response.ok) throw new Error("Nie udało się wczytać grafiki"); return response.text(); })
   .then(encoded => {
-    let data = encoded.trim();\n    while (data.length % 4) data += "=";\n    const binary = atob(data);
+    let data = encoded.trim();
+    while (data.length % 4) data += "=";
+    const binary = atob(data);
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
     document.getElementById("ambassadorImage").src = URL.createObjectURL(new Blob([bytes], {type:"image/webp"}));
