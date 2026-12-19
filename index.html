@@ -69,7 +69,7 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
     <div class="ambassador-wrap">
       <div class="ambassador-glow"></div>
       <div class="ambassador-frame">
-        <img id="ambassadorImage" alt="Radosny ambasador otwartego źródła w koszulce Billions Must Use Open Source">
+        <img id="ambassadorImage" src="assets/ambasador.png" alt="Radosny ambasador otwartego źródła w koszulce Billions Must Use Open Source">
       </div>
     </div>
   </section>
@@ -91,18 +91,6 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
   </section>
 </main>
 <footer>© 2026 ShadowByte Studio · Tworzone z pasją do technologii.</footer>
-<script>
-fetch("assets/ambasador-open-source.webp.b64")
-  .then(response => { if (!response.ok) throw new Error("Nie udało się wczytać grafiki"); return response.text(); })
-  .then(encoded => {
-    let data = encoded.trim();
-    while (data.length % 4) data += "=";
-    const binary = atob(data);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    document.getElementById("ambassadorImage").src = URL.createObjectURL(new Blob([bytes], {type:"image/webp"}));
-  })
-  .catch(error => console.error("ShadowByte Studio:", error));
-</script>
+
 </body>
 </html>
