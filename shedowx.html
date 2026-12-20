@@ -34,12 +34,31 @@ h2{font-size:clamp(28px,4vw,38px);letter-spacing:-1px;margin-bottom:24px}
 .status strong{color:#dfc8ff}
 footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716a7b;font-size:12px}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}section.info>.kicker,section.info>h2,section.info>.lead,.grid,.status{opacity:1;transform:none}}
 @media(max-width:650px){header{height:70px}.brand{font-size:14px}nav a{margin-left:12px;font-size:12px}.hero{padding:75px 0 55px}h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}}
+
+.install-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.install-card{border:1px solid #39294a;border-radius:17px;background:linear-gradient(145deg,#191222e8,#0e0b14);padding:22px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
+.install-card:not(.locked):hover{transform:translateY(-5px);border-color:#a66cff;box-shadow:0 15px 35px #0006,0 0 24px #a66cff18}
+.install-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.install-name{font-size:20px;font-weight:800}
+.beta{font-size:10px;letter-spacing:1px;color:#e0caff;background:#382451;border:1px solid #7650a0;padding:5px 8px;border-radius:99px;white-space:nowrap}
+.install-desc{font-size:13px;line-height:1.6;color:#a59bad}
+.install-action{margin-top:20px;width:100%;border:1px solid #624583;background:#21152f;color:#eadcff;border-radius:10px;padding:12px 14px;font-weight:750;font-size:13px;cursor:pointer;transition:.2s}
+.install-action:hover{background:#392250;border-color:#b98aff}
+.install-card.locked{opacity:.55;filter:saturate(.55)}
+.install-card.locked .install-action{cursor:not-allowed;background:#17131c;border-color:#302838;color:#89818f}
+.version-panel{display:none;margin-top:18px;border:1px solid #674493;border-radius:16px;background:#160f20;padding:22px;animation:rise .35s both}
+.version-panel.open{display:block}
+.version-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.version-title{font-size:19px;font-weight:800}
+.version-meta{color:#aaa1b5;font-size:13px;margin-top:6px;line-height:1.6}
+.version-download{border:1px solid #554064;background:#21152f;color:#aaa1b5;border-radius:10px;padding:12px 16px;font-weight:700;cursor:not-allowed}
+@media(max-width:700px){.install-grid{grid-template-columns:1fr}.install-card{min-height:155px}}
 </style>
 </head>
 <body><div id="scroll-progress" aria-hidden="true" style="position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#7844bd,#d7baff);z-index:20;box-shadow:0 0 12px #a66cff"></div>
 <header>
   <div class="brand">SHADOWBYTE <span>STUDIO</span></div>
-  <nav><a href="index.html#projekty">← Projekty</a><a href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Discord</a></nav>
+  <nav><a href="#instalacje">Instalacje</a><a href="index.html#projekty">← Projekty</a><a href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Discord</a></nav>
 </header>
 <main>
   <div class="hero">
@@ -62,9 +81,39 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
       <article class="item"><div class="ico">◉</div><h3>Miniodtwarzacz</h3><p>Wygodny, pływający odtwarzacz, który pozwoli sterować multimediami podczas korzystania z innych programów.</p></article>
       <article class="item"><div class="ico">✧</div><h3>Narzędzia audio i wideo</h3><p>Rozwijane funkcje do pracy z dźwiękiem i materiałami wideo.</p></article>
     </div>
+
+    <section class="info" id="instalacje">
+      <div class="kicker">Pobierz aplikację</div>
+      <h2>Instalacje ShedowX</h2>
+      <p class="lead" style="max-width:760px">Wybierz platformę, na której chcesz korzystać z ShedowX. Wersje testowe są oznaczone jako [BETA].</p>
+      <div class="install-grid">
+        <article class="install-card locked" aria-disabled="true">
+          <div><div class="install-head"><div class="install-name">Windows</div><span class="beta">[BETA]</span></div><p class="install-desc">Wersja na komputery z systemem Windows.</p></div>
+          <button class="install-action" type="button" disabled>Wkrótce</button>
+        </article>
+        <article class="install-card">
+          <div><div class="install-head"><div class="install-name">Android</div><span class="beta">[BETA]</span></div><p class="install-desc">Wybierz Android, aby zobaczyć dostępne wydania aplikacji.</p></div>
+          <button class="install-action" id="android-toggle" type="button" aria-expanded="false" aria-controls="android-versions">Pokaż wersje ↓</button>
+        </article>
+        <article class="install-card locked" aria-disabled="true">
+          <div><div class="install-head"><div class="install-name">iOS</div><span class="beta">[BETA]</span></div><p class="install-desc">Wersja na iPhone'a i iPada.</p></div>
+          <button class="install-action" type="button" disabled>Wkrótce</button>
+        </article>
+      </div>
+      <div class="version-panel" id="android-versions" aria-live="polite">
+        <div class="version-row">
+          <div><div class="version-title">ShedowX v1.0.0 <span class="beta">[BETA]</span></div><p class="version-meta">Android · Wersja testowa</p></div>
+          <button class="version-download" type="button" disabled>Plik APK — wkrótce</button>
+        </div>
+      </div>
+    </section>
     <div class="status"><strong>Offline i bez reklam:</strong> odtwarzanie własnych plików muzycznych i filmowych bez internetu i bez reklam. <br><strong>Status:</strong> ShedowX jest w trakcie tworzenia. Windows, Android i iPhone to planowane platformy — dostępność poszczególnych wersji zostanie ogłoszona po ich przygotowaniu. Funkcje i wygląd mogą się zmieniać wraz z rozwojem projektu.</div>
   </section>
 </main>
 <footer>© 2026 ShadowByte Studio · Projekt ShedowX</footer>
-<script>const progress=document.getElementById("scroll-progress");const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"};addEventListener("scroll",updateProgress,{passive:true});updateProgress();const section=document.querySelector("section.info");if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){section.classList.add("is-visible");observer.disconnect()}})},{threshold:.08});observer.observe(section)}else{section.classList.add("is-visible")}</script></body>
+<script>
+const androidToggle=document.getElementById("android-toggle");
+const androidVersions=document.getElementById("android-versions");
+androidToggle.addEventListener("click",()=>{const opened=androidVersions.classList.toggle("open");androidToggle.setAttribute("aria-expanded",String(opened));androidToggle.textContent=opened?"Ukryj wersje ↑":"Pokaż wersje ↓";});
+const progress=document.getElementById("scroll-progress");const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"};addEventListener("scroll",updateProgress,{passive:true});updateProgress();const section=document.querySelector("section.info");if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){section.classList.add("is-visible");observer.disconnect()}})},{threshold:.08});observer.observe(section)}else{section.classList.add("is-visible")}</script></body>
 </html>
