@@ -58,7 +58,7 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
 <body><div id="scroll-progress" aria-hidden="true" style="position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#7844bd,#d7baff);z-index:20;box-shadow:0 0 12px #a66cff"></div>
 <header>
   <div class="brand">SHADOWBYTE <span>STUDIO</span></div>
-  <nav><a href="#instalacje">Instalacje</a><a href="index.html#projekty">← Projekty</a><a href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Discord</a></nav>
+  <nav><a href="#instalacje">Instalacje</a><a href="#oferta">Oferta</a><a href="index.html#projekty">← Projekty</a><a href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Discord</a></nav>
 </header>
 <main>
   <div class="hero">
@@ -111,11 +111,30 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
 
     <div class="status"><strong>Offline i bez reklam:</strong> odtwarzanie własnych plików muzycznych i filmowych bez internetu i bez reklam. <br><strong>Status:</strong> ShedowX jest w trakcie tworzenia. Windows, Android i iPhone to planowane platformy — dostępność poszczególnych wersji zostanie ogłoszona po ich przygotowaniu. Funkcje i wygląd mogą się zmieniać wraz z rozwojem projektu.</div>
   </section>
+
+  <section class="info" id="oferta">
+    <div class="kicker">Nasza oferta</div>
+    <h2>Co oferuje ShedowX?</h2>
+    <p class="lead" style="max-width:760px;margin-bottom:25px">Tworzymy wygodne miejsce do zarządzania własnymi multimediami. Najważniejsze jest dla nas proste korzystanie z plików, które już masz na swoim urządzeniu.</p>
+    <div class="grid">
+      <article class="item"><div class="ico">▤</div><h3>Twoja własna biblioteka</h3><p>Przechowuj muzykę i filmy w jednym miejscu. Dodawaj pliki z urządzenia i miej do nich łatwy dostęp.</p></article>
+      <article class="item"><div class="ico">♫</div><h3>Playlisty i ulubione</h3><p>Organizuj utwory według własnego pomysłu, twórz playlisty i zapisuj ulubione pozycje.</p></article>
+      <article class="item"><div class="ico">◈</div><h3>Muzyka z Twoich nagrań</h3><p>Twórz utwory audio z własnych materiałów wideo, dodając okładkę i opcjonalne tło.</p></article>
+      <article class="item"><div class="ico">✧</div><h3>Rozwijane narzędzia</h3><p>Pracujemy nad edytorami audio i wideo oraz kolejnymi funkcjami, które rozszerzą możliwości aplikacji.</p></article>
+    </div>
+  </section>
+  <section class="info" id="rozwoj">
+    <div class="kicker">ShadowByte Studio</div>
+    <h2>Jeden projekt. Wiele możliwości.</h2>
+    <p class="lead" style="max-width:780px">ShedowX rozwijamy etapami. Chcemy połączyć wygodne zarządzanie muzyką i filmami z prostym, nowoczesnym interfejsem. Aktualnie przygotowujemy kolejne funkcje i wydania testowe.</p>
+    <div class="status"><strong>Masz pomysł lub sugestię?</strong><br>Dołącz do naszej społeczności na Discordzie i podziel się opinią o ShedowX. Twoje uwagi mogą pomóc nam ustalić, co rozwijać w następnej kolejności.<div class="actions"><a class="btn primary" href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Dołącz do Discorda ↗</a><a class="btn secondary" href="index.html">Poznaj ShadowByte Studio</a></div></div>
+  </section>
+
 </main>
 <footer>© 2026 ShadowByte Studio · Projekt ShedowX</footer>
 <script>
 const androidToggle=document.getElementById("android-toggle");
 const androidVersions=document.getElementById("android-versions");
 androidToggle.addEventListener("click",()=>{const opened=androidVersions.classList.toggle("open");androidToggle.setAttribute("aria-expanded",String(opened));androidToggle.textContent=opened?"Ukryj wersje ↑":"Pokaż wersje ↓";});
-const progress=document.getElementById("scroll-progress");const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"};addEventListener("scroll",updateProgress,{passive:true});updateProgress();const section=document.querySelector("section.info");if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){section.classList.add("is-visible");observer.disconnect()}})},{threshold:.08});observer.observe(section)}else{section.classList.add("is-visible")}</script></body>
+const progress=document.getElementById("scroll-progress");const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"};addEventListener("scroll",updateProgress,{passive:true});updateProgress();const sections=document.querySelectorAll("section.info");if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}})},{threshold:.08});sections.forEach(section=>observer.observe(section))}else{sections.forEach(section=>section.classList.add("is-visible"))}</script></body>
 </html>
