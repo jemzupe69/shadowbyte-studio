@@ -153,6 +153,32 @@ body.loading {
 }
 
 /* HEADER */
+.studio-back{
+    position:absolute;
+    left:clamp(16px,5vw,55px);
+    top:50%;
+    transform:translateY(-50%);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 16px;
+    border:1px solid #49345f;
+    border-radius:9px;
+    color:#e4d5fa;
+    background:rgba(25,17,36,.85);
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:.3px;
+    transition:background .25s,border-color .25s,box-shadow .25s;
+}
+.studio-back:hover{
+    background:#28183b;
+    border-color:var(--purple);
+    box-shadow:0 0 22px #a66cff30;
+}
+
+/* HEADER */
 
 header {
     position: relative;
@@ -532,6 +558,19 @@ footer {
     .cursor-light {
         display: none;
     }
+
+    .studio-back {
+        position:static;
+        transform:none;
+        margin:0 auto 15px;
+        width:max-content;
+    }
+
+    header {
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    }
 }
 
 /* REDUCED MOTION */
@@ -559,6 +598,7 @@ footer {
 <div class="cursor-light" id="cursorLight"></div>
 
 <header>
+    <a class="studio-back" href="index.html" aria-label="Wróć na stronę główną ShadowByte Studio">← Powrót do studia</a>
     <div class="logo">SHADOWBYTE <span>STUDIO</span></div>
 </header>
 
