@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08060e">
+<meta name="description" content="ShedowX — aplikacja do odtwarzania muzyki i filmów offline. Projekt ShadowByte Studio.">
+<title>ShedowX — ShadowByte Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#08060e;--panel:#120d1b;--purple:#a66cff;--light:#d9bdff;--muted:#aaa1b5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 70% 10%,#7138a52b,transparent 38%),var(--bg);color:#fff;font-family:Inter,Segoe UI,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px}
+header{height:78px;padding:0 clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #251b31;background:#08060ecc;backdrop-filter:blur(16px);position:relative;z-index:1}
+.brand{font-size:18px;font-weight:850;letter-spacing:2px}.brand span{color:var(--light)}
+nav a{color:#c8c0d2;text-decoration:none;font-size:14px;margin-left:24px}nav a:hover{color:white}
+main{width:min(1060px,90%);margin:auto}
+.hero{padding:105px 0 80px;max-width:780px}
+.tag{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #4a3264;background:#170f23;border-radius:99px;color:#d2b6ff;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:26px}
+.tag i{width:7px;height:7px;border-radius:50%;background:#b98aff;box-shadow:0 0 12px #b98aff}
+h1{font-size:clamp(48px,8vw,88px);line-height:1;letter-spacing:-3px;margin-bottom:24px}h1 span{color:var(--light);text-shadow:0 0 34px #a66cff40}
+.lead{font-size:18px;line-height:1.8;color:var(--muted);max-width:700px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:11px;padding:14px 21px;font-weight:700;font-size:14px;transition:.2s}
+.primary{color:white;background:linear-gradient(110deg,#7040ad,#a66cff);box-shadow:0 8px 30px #8d4ed333}.secondary{color:#e4d8f5;border:1px solid #40304f;background:#130f1b}.btn:hover{transform:translateY(-3px)}
+section.info{padding:20px 0 90px}
+.kicker{color:#b98aff;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(28px,4vw,38px);letter-spacing:-1px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.item{padding:25px;border:1px solid #30243e;border-radius:17px;background:linear-gradient(145deg,#15101e,#0e0b14)}
+.item .ico{font-size:23px;margin-bottom:17px;color:#d7baff}.item h3{font-size:19px;margin-bottom:9px}.item p{color:#a59bad;font-size:14px;line-height:1.7}
+.status{margin-top:24px;padding:22px 24px;border:1px solid #49315f;border-radius:15px;background:#160f20;color:#cfc3dc;line-height:1.7}
+.status strong{color:#dfc8ff}
+footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716a7b;font-size:12px}
+@media(max-width:650px){header{height:70px}.brand{font-size:14px}nav a{margin-left:12px;font-size:12px}.hero{padding:75px 0 55px}h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">SHADOWBYTE <span>STUDIO</span></div>
+  <nav><a href="index.html#projekty">← Projekty</a><a href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Discord</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="tag"><i></i> Projekt w rozwoju</div>
+    <h1>Shedow<span>X</span></h1>
+    <p class="lead">Twoja muzyka i filmy w jednym miejscu. ShedowX to rozwijana aplikacja na Windows, której celem jest wygodne zarządzanie własną biblioteką multimediów i odtwarzanie ich offline — bez reklam i bez konieczności stałego dostępu do internetu.</p>
+    <div class="actions">
+      <a class="btn primary" href="#funkcje">Poznaj projekt ↓</a>
+      <a class="btn secondary" href="index.html#projekty">Wróć do studia</a>
+    </div>
+  </div>
+  <section class="info" id="funkcje">
+    <div class="kicker">Co planujemy</div>
+    <h2>Multimedia po Twojemu.</h2>
+    <div class="grid">
+      <article class="item"><div class="ico">♫</div><h3>Biblioteka muzyki</h3><p>Dodawaj własne utwory i nagrania, porządkuj je i odtwarzaj bez internetu.</p></article>
+      <article class="item"><div class="ico">▣</div><h3>Biblioteka filmów</h3><p>Przechowuj i odtwarzaj własne pliki wideo z poziomu jednej aplikacji.</p></article>
+      <article class="item"><div class="ico">◉</div><h3>Miniodtwarzacz</h3><p>Wygodny, pływający odtwarzacz, który pozwoli sterować multimediami podczas korzystania z innych programów.</p></article>
+      <article class="item"><div class="ico">✧</div><h3>Narzędzia audio i wideo</h3><p>Rozwijane funkcje do pracy z dźwiękiem i materiałami wideo.</p></article>
+    </div>
+    <div class="status"><strong>Status:</strong> ShedowX jest w trakcie tworzenia. Funkcje i wygląd mogą się zmieniać wraz z rozwojem projektu. Informacje o wydaniu i pobieraniu pojawią się później.</div>
+  </section>
+</main>
+<footer>© 2026 ShadowByte Studio · Projekt ShedowX</footer>
+</body>
+</html>
