@@ -53,12 +53,23 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
 .version-meta{color:#aaa1b5;font-size:13px;margin-top:6px;line-height:1.6}
 .version-download{border:1px solid #554064;background:#21152f;color:#aaa1b5;border-radius:10px;padding:12px 16px;font-weight:700;cursor:not-allowed}
 @media(max-width:700px){.install-grid{grid-template-columns:1fr}.install-card{min-height:155px}}
+
+.help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.help-card{border:1px solid #39294a;border-radius:17px;background:linear-gradient(145deg,#191222e8,#0e0b14);padding:23px;min-height:190px}
+.help-card h3{font-size:19px;margin:0 0 12px}
+.help-card p,.help-card li{font-size:13px;line-height:1.75;color:#b5aabd}
+.help-card ol{padding-left:19px;margin-top:12px}
+.help-card li{padding-left:3px;margin-bottom:7px}
+.help-soon{display:inline-block;margin-top:18px;padding:8px 11px;border:1px solid #403447;border-radius:9px;color:#92889b;font-size:12px;font-weight:700}
+.help-note{margin-top:20px;padding:18px 20px;border:1px solid #49315f;border-radius:14px;background:#160f20;color:#cfc3dc;font-size:13px;line-height:1.7}
+@media(max-width:700px){.help-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body><div id="scroll-progress" aria-hidden="true" style="position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#7844bd,#d7baff);z-index:20;box-shadow:0 0 12px #a66cff"></div>
 <header>
   <div class="brand">SHADOWBYTE <span>STUDIO</span></div>
-  <nav><a href="#instalacje">Instalacje</a><a href="#oferta">Oferta</a><a href="index.html#projekty">← Projekty</a><a href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Discord</a></nav>
+  <nav><a href="#instalacje">Instalacje</a><a href="#pomoc">Pomoc</a><a href="#oferta">Oferta</a><a href="index.html#projekty">← Projekty</a><a href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Discord</a></nav>
 </header>
 <main>
   <div class="hero">
@@ -95,6 +106,37 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
         </div>
       </div>
     </section>
+
+
+  <section class="info" id="pomoc">
+    <div class="kicker">Centrum pomocy</div>
+    <h2>Jak pobrać i zainstalować ShedowX?</h2>
+    <p class="lead" style="max-width:780px">Wybierz swoje urządzenie i postępuj zgodnie z instrukcją. Instrukcje dla Windows i iOS pojawią się, gdy te wersje będą gotowe.</p>
+    <div class="help-grid">
+      <article class="help-card">
+        <h3>Windows</h3>
+        <p>Instrukcja instalacji ShedowX na komputerach z systemem Windows.</p>
+        <span class="help-soon">Wkrótce</span>
+      </article>
+      <article class="help-card">
+        <h3>Android</h3>
+        <p>Instalacja aplikacji z pliku APK pobranego ze strony ShadowByte Studio:</p>
+        <ol>
+          <li>Otwórz zakładkę <strong>Instalacje</strong> i wybierz Android.</li>
+          <li>Wybierz wydanie ShedowX i naciśnij przycisk pobierania APK.</li>
+          <li>Po pobraniu otwórz plik APK z powiadomienia lub folderu Pobrane.</li>
+          <li>Jeśli Android zapyta o zgodę, zezwól przeglądarce lub aplikacji Pliki na instalowanie nieznanych aplikacji.</li>
+          <li>Wróć do instalatora, naciśnij <strong>Zainstaluj</strong>, a po zakończeniu otwórz ShedowX.</li>
+        </ol>
+      </article>
+      <article class="help-card">
+        <h3>iOS</h3>
+        <p>Instrukcja instalacji ShedowX na iPhone'ach i iPadach.</p>
+        <span class="help-soon">Wkrótce</span>
+      </article>
+    </div>
+    <div class="help-note"><strong>Wskazówka:</strong> instaluj wyłącznie APK pobrane z oficjalnej strony ShadowByte Studio. Android może wyświetlić ostrzeżenie, ponieważ aplikacja jest instalowana spoza Google Play.</div>
+  </section>
 
   <section class="info" id="funkcje">
     <div class="kicker">Co planujemy</div>
