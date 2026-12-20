@@ -51,7 +51,7 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
 .version-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .version-title{font-size:19px;font-weight:800}
 .version-meta{color:#aaa1b5;font-size:13px;margin-top:6px;line-height:1.6}
-.version-download{border:1px solid #554064;background:#21152f;color:#aaa1b5;border-radius:10px;padding:12px 16px;font-weight:700;cursor:not-allowed}
+.version-download{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #7650a0;background:linear-gradient(110deg,#7040ad,#a66cff);color:#fff;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;transition:.2s}.version-download:hover{transform:translateY(-2px);box-shadow:0 8px 22px #8d4ed344}
 @media(max-width:700px){.install-grid{grid-template-columns:1fr}.install-card{min-height:155px}}
 
 .help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -102,7 +102,7 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
       <div class="version-panel" id="android-versions" aria-live="polite">
         <div class="version-row">
           <div><div class="version-title">ShedowX v1.0.0 <span class="beta">[BETA]</span></div><p class="version-meta">Android · Wersja testowa</p></div>
-          <button class="version-download" type="button" disabled>Plik APK — wkrótce</button>
+          <a class="version-download" href="https://github.com/jemzupe69/shadowbyte-studio/releases/download/v1.0.0-beta/com.shedowx.mobile-Signed.apk" download>Pobierz APK ↓</a>
         </div>
       </div>
     </section>
