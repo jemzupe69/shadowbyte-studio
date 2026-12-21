@@ -46,8 +46,19 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
 .install-action:hover{background:#392250;border-color:#b98aff}
 .install-card.locked{opacity:.55;filter:saturate(.55)}
 .install-card.locked .install-action{cursor:not-allowed;background:#17131c;border-color:#302838;color:#89818f}
-.version-panel{display:none;margin-top:18px;border:1px solid #674493;border-radius:16px;background:#160f20;padding:22px;animation:rise .35s both}
-.version-panel.open{display:block}
+.version-screen{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(5,3,9,.88);backdrop-filter:blur(18px)}
+.version-screen.open{display:flex;animation:screenIn .28s ease both}
+.version-window{width:min(760px,100%);max-height:min(820px,90vh);overflow:auto;border:1px solid #674493;border-radius:22px;background:linear-gradient(145deg,#191222,#0b0811);box-shadow:0 30px 100px #000b,0 0 55px #a66cff20;padding:clamp(22px,4vw,36px)}
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
+.version-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.version-back{border:1px solid #49315f;background:#171020;color:#dfc8ff;border-radius:10px;padding:10px 14px;font-weight:750;cursor:pointer}
+.version-back:hover{background:#2a1b3b;border-color:#a66cff}
+.version-heading{font-size:clamp(26px,4vw,36px);font-weight:850;margin-bottom:8px}
+.version-subtitle{color:#aaa1b5;font-size:14px;line-height:1.6;margin-bottom:24px}
+.version-list{display:grid;gap:13px}
+.version-panel{border:1px solid #49315f;border-radius:15px;background:#160f20;padding:20px;animation:rise .35s both}
+.version-screen .version-row{align-items:center}
+.version-screen .version-title{font-size:19px;font-weight:800}
 .version-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .version-title{font-size:19px;font-weight:800}
 .version-meta{color:#aaa1b5;font-size:13px;margin-top:6px;line-height:1.6}
@@ -92,17 +103,29 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
         </article>
         <article class="install-card">
           <div><div class="install-head"><div class="install-name">Android</div><span class="beta">[BETA]</span></div><p class="install-desc">Wybierz Android, aby zobaczyć dostępne wydania aplikacji.</p></div>
-          <button class="install-action" id="android-toggle" type="button" aria-expanded="false" aria-controls="android-versions">Pokaż wersje ↓</button>
+          <button class="install-action" id="android-toggle" type="button" aria-haspopup="dialog" aria-controls="android-versions">Zobacz wersje →</button>
         </article>
         <article class="install-card locked" aria-disabled="true">
           <div><div class="install-head"><div class="install-name">iOS</div><span class="beta">[BETA]</span></div><p class="install-desc">Wersja na iPhone'a i iPada.</p></div>
           <button class="install-action" type="button" disabled>Wkrótce</button>
         </article>
       </div>
-      <div class="version-panel" id="android-versions" aria-live="polite">
-        <div class="version-row">
-          <div><div class="version-title">ShedowX v1.0.0 <span class="beta">[BETA]</span></div><p class="version-meta">Android · Wersja testowa</p></div>
-          <a class="version-download" href="https://github.com/jemzupe69/shadowbyte-studio/releases/download/v1.0.0-beta/com.shedowx.mobile-Signed.apk" download>Pobierz APK ↓</a>
+      <div class="version-screen" id="android-versions" role="dialog" aria-modal="true" aria-labelledby="android-versions-title" aria-hidden="true">
+        <div class="version-window">
+          <div class="version-top">
+            <button class="version-back" id="versions-back" type="button">← Wróć</button>
+            <span class="beta">ANDROID [BETA]</span>
+          </div>
+          <div class="version-heading" id="android-versions-title">Wersje ShedowX</div>
+          <p class="version-subtitle">Wybierz wydanie aplikacji, które chcesz pobrać i zainstalować na swoim urządzeniu.</p>
+          <div class="version-list">
+            <article class="version-panel">
+              <div class="version-row">
+                <div><div class="version-title">ShedowX v1.0.0 <span class="beta">[BETA]</span></div><p class="version-meta">Android · Wersja testowa</p></div>
+                <a class="version-download" href="https://github.com/jemzupe69/shadowbyte-studio/releases/download/v1.0.0-beta/com.shedowx.mobile-Signed.apk" download>Pobierz APK ↓</a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -177,6 +200,12 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
 <script>
 const androidToggle=document.getElementById("android-toggle");
 const androidVersions=document.getElementById("android-versions");
-androidToggle.addEventListener("click",()=>{const opened=androidVersions.classList.toggle("open");androidToggle.setAttribute("aria-expanded",String(opened));androidToggle.textContent=opened?"Ukryj wersje ↑":"Pokaż wersje ↓";});
+const versionsBack=document.getElementById("versions-back");
+function openAndroidVersions(){androidVersions.classList.add("open");androidVersions.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";versionsBack.focus();}
+function closeAndroidVersions(){androidVersions.classList.remove("open");androidVersions.setAttribute("aria-hidden","true");document.body.style.overflow="";androidToggle.focus();}
+androidToggle.addEventListener("click",openAndroidVersions);
+versionsBack.addEventListener("click",closeAndroidVersions);
+androidVersions.addEventListener("click",event=>{if(event.target===androidVersions)closeAndroidVersions();});
+addEventListener("keydown",event=>{if(event.key==="Escape"&&androidVersions.classList.contains("open"))closeAndroidVersions();});
 const progress=document.getElementById("scroll-progress");const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%"};addEventListener("scroll",updateProgress,{passive:true});updateProgress();const sections=document.querySelectorAll("section.info");if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}})},{threshold:.08});sections.forEach(section=>observer.observe(section))}else{sections.forEach(section=>section.classList.add("is-visible"))}</script></body>
 </html>
