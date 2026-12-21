@@ -14,6 +14,15 @@ body{min-height:100vh;background:radial-gradient(ellipse at 70% 15%,rgba(117,57,
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
 header{height:82px;padding:0 clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #21192d;background:rgba(8,6,14,.78);backdrop-filter:blur(16px);position:relative;z-index:2}
 .brand{font-size:19px;font-weight:850;letter-spacing:2.5px}.brand span{color:var(--light)}
+.studio-switcher{position:relative;display:flex;align-items:center;gap:12px}
+.studio-menu-button{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #39294b;border-radius:9px;background:#120d1b;color:#d9c6f2;font:600 12px Inter,Segoe UI,Arial,sans-serif;cursor:pointer;transition:.2s}
+.studio-menu-button:hover,.studio-menu-button[aria-expanded="true"]{border-color:#9663cf;background:#1a1125;color:#fff}
+.studio-chevron{font-size:10px;transition:transform .2s}.studio-menu-button[aria-expanded="true"] .studio-chevron{transform:rotate(180deg)}
+.studio-dropdown{position:absolute;top:calc(100% + 13px);left:0;width:245px;padding:7px;border:1px solid #382747;border-radius:13px;background:#100c17;box-shadow:0 18px 48px #000b;display:none;z-index:10}
+.studio-dropdown.open{display:block}
+.studio-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px;border:0;border-radius:8px;background:transparent;color:#e8dff2;text-align:left;font:600 13px Inter,Segoe UI,Arial,sans-serif;text-decoration:none}
+.studio-option.active{background:#21152f;color:#e2caff}.studio-option.disabled{color:#77717f;cursor:not-allowed}
+.studio-status{font-size:10px;letter-spacing:.7px;color:#a78bc3}.studio-option.disabled .studio-status{color:#777}
 .brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border:1px solid #8754c5;border-radius:11px;color:#d9bdff;box-shadow:0 0 22px #8e4de633}
 nav a{color:#c8c0d2;text-decoration:none;font-size:14px;margin-left:28px;transition:.2s}nav a:hover{color:#fff}
 main{width:min(1120px,90%);margin:auto}
@@ -55,7 +64,15 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
 </head>
 <body>
 <header>
-  <div class="brand"><span class="brand-mark">S</span>SHADOWBYTE <span>STUDIO</span></div>
+  <div class="studio-switcher">
+    <div class="brand"><span class="brand-mark">S</span>SHADOWBYTE <span>STUDIO</span></div>
+    <button class="studio-menu-button" id="studioMenuButton" type="button" aria-expanded="false" aria-controls="studioDropdown">Studio <span class="studio-chevron" aria-hidden="true">⌄</span></button>
+    <div class="studio-dropdown" id="studioDropdown" role="menu">
+      <a class="studio-option active" href="index.html" role="menuitem"><span>ShadowByte Studio</span><span class="studio-status">AKTYWNE</span></a>
+      <span class="studio-option disabled" role="menuitem" aria-disabled="true"><span>ShadowByte Asset</span><span class="studio-status">WKRÓTCE</span></span>
+      <span class="studio-option disabled" role="menuitem" aria-disabled="true"><span>ShadowByte Games</span><span class="studio-status">WKRÓTCE</span></span>
+    </div>
+  </div>
   <nav><a href="#projekty">Projekty</a><a href="https://discord.gg/Cx3YRKcnr4" target="_blank" rel="noopener noreferrer">Discord</a></nav>
 </header>
 <main>
@@ -92,5 +109,27 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
 </main>
 <footer>© 2026 ShadowByte Studio · Tworzone z pasją do technologii.</footer>
 
+<script>
+(() => {
+  const button = document.getElementById("studioMenuButton");
+  const dropdown = document.getElementById("studioDropdown");
+  if (!button || !dropdown) return;
+  const closeMenu = () => {
+    dropdown.classList.remove("open");
+    button.setAttribute("aria-expanded", "false");
+  };
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isOpen = dropdown.classList.toggle("open");
+    button.setAttribute("aria-expanded", String(isOpen));
+  });
+  document.addEventListener("click", (event) => {
+    if (!dropdown.contains(event.target) && !button.contains(event.target)) closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+})();
+</script>
 </body>
 </html>
