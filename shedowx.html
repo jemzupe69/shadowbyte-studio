@@ -62,7 +62,7 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
 .version-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .version-title{font-size:19px;font-weight:800}
 .version-meta{color:#aaa1b5;font-size:13px;margin-top:6px;line-height:1.6}
-.version-download{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #7650a0;background:linear-gradient(110deg,#7040ad,#a66cff);color:#fff;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;transition:.2s}.version-download:hover{transform:translateY(-2px);box-shadow:0 8px 22px #8d4ed344}
+.version-download{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #7650a0;background:linear-gradient(110deg,#7040ad,#a66cff);color:#fff;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;transition:.2s}.version-download:hover{transform:translateY(-2px);box-shadow:0 8px 22px #8d4ed344}.version-download:disabled{cursor:not-allowed;opacity:.55;filter:grayscale(.7);background:#17131c;border-color:#302838;color:#89818f;box-shadow:none;transform:none}
 @media(max-width:700px){.install-grid{grid-template-columns:1fr}.install-card{min-height:155px}}
 
 .help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -121,20 +121,20 @@ footer{border-top:1px solid #21192d;padding:27px 5%;text-align:center;color:#716
           <div class="version-list">
             <article class="version-panel">
               <div class="version-row">
-                <div><div class="version-title">ShedowX v1.0.4 <span class="beta">[BETA]</span> <span class="beta">NAJNOWSZA</span></div><p class="version-meta">Android · Najnowsza wersja testowa</p></div>
-                <a class="version-download" href="https://github.com/jemzupe69/shadowbyte-studio/releases/download/v1.0.4-beta/com.shedowx.mobile-Signed.apk">Pobierz APK ↓</a>
+                <div><div class="version-title">ShedowX v1.0.4 <span class="beta">[BETA]</span> <span class="beta">NAJNOWSZA</span> <span class="beta">NIEPEŁNA</span></div><p class="version-meta">Android · Wersja niepełna · Pobieranie tymczasowo zablokowane</p></div>
+                <button class="version-download" type="button" disabled aria-disabled="true">Pobieranie zablokowane</button>
               </div>
             </article>
             <article class="version-panel">
               <div class="version-row">
-                <div><div class="version-title">ShedowX v1.0.3 <span class="beta">[BETA]</span> <span class="beta">POPRZEDNIA</span></div><p class="version-meta">Android · Starsza wersja testowa</p></div>
-                <a class="version-download" href="https://github.com/jemzupe69/shadowbyte-studio/releases/download/v1.0.3/com.shedowx.mobile-Signed.apk" download>Pobierz APK ↓</a>
+                <div><div class="version-title">ShedowX v1.0.3 <span class="beta">[BETA]</span> <span class="beta">POPRZEDNIA</span> <span class="beta">NIEPEŁNA</span></div><p class="version-meta">Android · Wersja niepełna · Pobieranie tymczasowo zablokowane</p></div>
+                <button class="version-download" type="button" disabled aria-disabled="true">Pobieranie zablokowane</button>
               </div>
             </article>
             <article class="version-panel">
               <div class="version-row">
-                <div><div class="version-title">ShedowX v1.0.0 <span class="beta">[BETA]</span> <span class="beta">NIEPEŁNA</span></div><p class="version-meta">Android · Wersja niepełna · Starsze wydanie testowe</p></div>
-                <a class="version-download" href="https://github.com/jemzupe69/shadowbyte-studio/releases/download/v1.0.0-beta/com.shedowx.mobile-Signed.apk" download>Pobierz APK ↓</a>
+                <div><div class="version-title">ShedowX v1.0.0 <span class="beta">[BETA]</span> <span class="beta">NIEPEŁNA</span></div><p class="version-meta">Android · Wersja niepełna · Pobieranie tymczasowo zablokowane</p></div>
+                <button class="version-download" type="button" disabled aria-disabled="true">Pobieranie zablokowane</button>
               </div>
             </article>
           </div>
