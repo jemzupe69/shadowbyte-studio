@@ -172,6 +172,7 @@ body.loading {
     letter-spacing:.3px;
     transition:background .25s,border-color .25s,box-shadow .25s;
 }
+.commands-nav{position:absolute;right:clamp(16px,5vw,55px);top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid #49345f;border-radius:9px;color:#e4d5fa;background:rgba(25,17,36,.85);text-decoration:none;font-size:13px;font-weight:bold;transition:background .25s,border-color .25s,box-shadow .25s}.commands-nav:hover{background:#28183b;border-color:var(--purple);box-shadow:0 0 22px #a66cff30}
 .studio-back:hover{
     background:#28183b;
     border-color:var(--purple);
@@ -583,6 +584,8 @@ footer {
         display: none;
     }
 
+    .commands-nav{position:static;transform:none;margin:0 auto 5px;width:max-content}
+
     .studio-back {
         position:static;
         transform:none;
@@ -623,6 +626,7 @@ footer {
 
 <header>
     <a class="studio-back" href="index.html" aria-label="Wróć na stronę główną ShadowByte Studio">← Powrót do studia</a>
+    <a class="commands-nav" href="#komendy">Lista komend ↓</a>
     <div class="logo">SHADOWBYTE <span>STUDIO</span></div>
 </header>
 
