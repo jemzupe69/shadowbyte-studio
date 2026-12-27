@@ -507,6 +507,30 @@ main {
     transform: translateY(0);
 }
 
+
+/* COMMAND DIRECTORY */
+.commands-section{margin-top:76px;padding:42px 28px;background:rgba(17,17,25,.9);border:1px solid #302442;border-radius:20px;text-align:left;box-shadow:0 0 45px rgba(100,38,173,.08)}
+.commands-heading{text-align:center;margin-bottom:28px}.commands-heading h2{color:var(--purple-light);font-size:clamp(27px,4vw,36px);margin-bottom:10px}.commands-heading p{color:#aaa;line-height:1.7}
+.commands-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:14px;align-items:center;margin-bottom:22px}
+.commands-search{width:100%;padding:14px 16px;border:1px solid #3b2b50;border-radius:10px;background:#0b0a11;color:#fff;font-size:14px;outline:none}
+.commands-search:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a66cff20}
+.command-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.command-filter{border:1px solid #3b2b50;border-radius:8px;padding:10px 12px;background:#171321;color:#cdb8e9;font-size:12px;cursor:pointer;transition:.2s}
+.command-filter:hover,.command-filter.active{background:#332047;border-color:var(--purple);color:#fff}
+.command-group{margin-top:25px}.command-group h3{font-size:17px;color:#d5b8ff;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #302442}
+.command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.command-item{padding:15px 16px;border:1px solid #302442;border-radius:11px;background:#0d0c14;min-width:0;transition:border-color .2s,transform .2s}
+.command-item:hover{border-color:#8053b4;transform:translateY(-2px)}
+.command-item-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.command-name{font-family:Consolas,monospace;font-size:14px;font-weight:bold;color:#d9c2ff;overflow-wrap:anywhere}
+.command-admin{font-size:10px;letter-spacing:.5px;color:#e4c6ff;border:1px solid #684b89;background:#241832;border-radius:99px;padding:4px 7px;white-space:nowrap}
+.command-item p{font-size:13px;line-height:1.6;color:#aaa}
+.command-empty{display:none;text-align:center;padding:25px;color:#aaa;border:1px dashed #443454;border-radius:10px;margin-top:18px}
+.commands-note{margin-top:25px;padding:17px;border:1px solid #3b2b50;border-radius:10px;background:#171321;color:#b9afc7;font-size:13px;line-height:1.75}
+.commands-note strong{color:#e0ccff}.commands-count{color:#9e8eaf;font-size:12px;text-align:right;margin-top:12px}
+@media(max-width:800px){.commands-toolbar{grid-template-columns:1fr}.command-filters{justify-content:flex-start}}
+@media(max-width:600px){.commands-section{padding:30px 16px}.command-grid{grid-template-columns:1fr}.command-item{padding:14px}}
+
 /* FOOTER */
 
 footer {
@@ -673,6 +697,239 @@ footer {
 
     </div>
 
+    <section class="commands-section reveal" id="komendy" aria-labelledby="commandsTitle">
+      <div class="commands-heading">
+        <div class="kicker" style="color:#b98aff;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px">Dokumentacja bota</div>
+        <h2 id="commandsTitle">Lista komend ShedowBot</h2>
+        <p>Sprawdź dostępne komendy, ich działanie i wymagane uprawnienia.</p>
+      </div>
+      <div class="commands-toolbar">
+        <input class="commands-search" id="commandSearch" type="search" placeholder="Szukaj komendy lub opisu..." aria-label="Szukaj komendy">
+        <div class="command-filters" id="commandFilters" aria-label="Filtr kategorii">
+          <button class="command-filter active" type="button" data-filter="all">Wszystkie</button>
+          <button class="command-filter" type="button" data-filter="0">Konfiguracja serwera</button><button class="command-filter" type="button" data-filter="1">Informacje i społeczność</button><button class="command-filter" type="button" data-filter="2">Poziomy i rangi</button><button class="command-filter" type="button" data-filter="3">Moderacja i bezpieczeństwo</button><button class="command-filter" type="button" data-filter="4">Wyzwania i zabawa</button><button class="command-filter" type="button" data-filter="5">Odznaki</button>
+        </div>
+      </div>
+      <div id="commandGroups">
+      
+        <section class="command-group" data-category="0">
+          <h3>Konfiguracja serwera</h3>
+          <div class="command-grid">
+            
+              <article class="command-item" data-search="/start otwiera panel konfiguracji i tworzenia serwera. administrator">
+                <div class="command-item-top"><span class="command-name">/start</span><span class="command-admin">Administrator</span></div>
+                <p>Otwiera panel konfiguracji i tworzenia serwera.</p>
+              </article>
+              <article class="command-item" data-search="/usuntest usuwa możliwe do usunięcia kanały, kategorie i role. administrator">
+                <div class="command-item-top"><span class="command-name">/usuntest</span><span class="command-admin">Administrator</span></div>
+                <p>Usuwa możliwe do usunięcia kanały, kategorie i role.</p>
+              </article>
+              <article class="command-item" data-search="/embed wysyła własną wiadomość embed. ">
+                <div class="command-item-top"><span class="command-name">/embed</span></div>
+                <p>Wysyła własną wiadomość Embed.</p>
+              </article>
+              <article class="command-item" data-search="/statystyki tworzy kanały głosowe ze statystykami serwera. ">
+                <div class="command-item-top"><span class="command-name">/statystyki</span></div>
+                <p>Tworzy kanały głosowe ze statystykami serwera.</p>
+              </article>
+              <article class="command-item" data-search="/weryfikacja tworzy spersonalizowany panel weryfikacji. ">
+                <div class="command-item-top"><span class="command-name">/weryfikacja</span></div>
+                <p>Tworzy spersonalizowany panel weryfikacji.</p>
+              </article>
+              <article class="command-item" data-search="/ticket tworzy system ticketów. ">
+                <div class="command-item-top"><span class="command-name">/ticket</span></div>
+                <p>Tworzy system ticketów.</p>
+              </article>
+              <article class="command-item" data-search="/regulamin wysyła regulamin serwera. ">
+                <div class="command-item-top"><span class="command-name">/regulamin</span></div>
+                <p>Wysyła regulamin serwera.</p>
+              </article>
+          </div>
+        </section>
+        <section class="command-group" data-category="1">
+          <h3>Informacje i społeczność</h3>
+          <div class="command-grid">
+            
+              <article class="command-item" data-search="/userinfo wyświetla informacje o użytkowniku. ">
+                <div class="command-item-top"><span class="command-name">/userinfo</span></div>
+                <p>Wyświetla informacje o użytkowniku.</p>
+              </article>
+              <article class="command-item" data-search="/serwerinfo wyświetla informacje o serwerze. ">
+                <div class="command-item-top"><span class="command-name">/serwerinfo</span></div>
+                <p>Wyświetla informacje o serwerze.</p>
+              </article>
+              <article class="command-item" data-search="/ranking pokazuje ranking aktywności użytkowników. ">
+                <div class="command-item-top"><span class="command-name">/ranking</span></div>
+                <p>Pokazuje ranking aktywności użytkowników.</p>
+              </article>
+              <article class="command-item" data-search="/konkurs tworzy konkurs z automatycznym losowaniem zwycięzców. ">
+                <div class="command-item-top"><span class="command-name">/konkurs</span></div>
+                <p>Tworzy konkurs z automatycznym losowaniem zwycięzców.</p>
+              </article>
+              <article class="command-item" data-search="/konkurs-z-wymaganiami tworzy konkurs z wymaganym poziomem, zaproszeniami lub rolą. ">
+                <div class="command-item-top"><span class="command-name">/konkurs-z-wymaganiami</span></div>
+                <p>Tworzy konkurs z wymaganym poziomem, zaproszeniami lub rolą.</p>
+              </article>
+              <article class="command-item" data-search="/zaproszenia pokazuje statystyki zaproszeń użytkownika. ">
+                <div class="command-item-top"><span class="command-name">/zaproszenia</span></div>
+                <p>Pokazuje statystyki zaproszeń użytkownika.</p>
+              </article>
+          </div>
+        </section>
+        <section class="command-group" data-category="2">
+          <h3>Poziomy i rangi</h3>
+          <div class="command-grid">
+            
+              <article class="command-item" data-search="/profil wyświetla profil i statystyki użytkownika. ">
+                <div class="command-item-top"><span class="command-name">/profil</span></div>
+                <p>Wyświetla profil i statystyki użytkownika.</p>
+              </article>
+              <article class="command-item" data-search="/poziom-ranga ustawia rangę przyznawaną za osiągnięcie danego poziomu. ">
+                <div class="command-item-top"><span class="command-name">/poziom-ranga</span></div>
+                <p>Ustawia rangę przyznawaną za osiągnięcie danego poziomu.</p>
+              </article>
+              <article class="command-item" data-search="/poziom-rangi pokazuje rangi przyznawane za poziomy na serwerze. ">
+                <div class="command-item-top"><span class="command-name">/poziom-rangi</span></div>
+                <p>Pokazuje rangi przyznawane za poziomy na serwerze.</p>
+              </article>
+              <article class="command-item" data-search="/poziom-ranga-usun usuwa przypisanie rangi do poziomu. ">
+                <div class="command-item-top"><span class="command-name">/poziom-ranga-usun</span></div>
+                <p>Usuwa przypisanie rangi do poziomu.</p>
+              </article>
+              <article class="command-item" data-search="/ranking-poziomow pokazuje ranking poziomów na serwerze. ">
+                <div class="command-item-top"><span class="command-name">/ranking-poziomow</span></div>
+                <p>Pokazuje ranking poziomów na serwerze.</p>
+              </article>
+          </div>
+        </section>
+        <section class="command-group" data-category="3">
+          <h3>Moderacja i bezpieczeństwo</h3>
+          <div class="command-grid">
+            
+              <article class="command-item" data-search="/kick wyrzuca użytkownika z serwera. ">
+                <div class="command-item-top"><span class="command-name">/kick</span></div>
+                <p>Wyrzuca użytkownika z serwera.</p>
+              </article>
+              <article class="command-item" data-search="/ban banuje użytkownika. ">
+                <div class="command-item-top"><span class="command-name">/ban</span></div>
+                <p>Banuje użytkownika.</p>
+              </article>
+              <article class="command-item" data-search="/unban odbanowuje użytkownika. ">
+                <div class="command-item-top"><span class="command-name">/unban</span></div>
+                <p>Odbanowuje użytkownika.</p>
+              </article>
+              <article class="command-item" data-search="/timeout nakłada timeout na użytkownika. ">
+                <div class="command-item-top"><span class="command-name">/timeout</span></div>
+                <p>Nakłada timeout na użytkownika.</p>
+              </article>
+              <article class="command-item" data-search="/untimeout usuwa timeout użytkownika. ">
+                <div class="command-item-top"><span class="command-name">/untimeout</span></div>
+                <p>Usuwa timeout użytkownika.</p>
+              </article>
+              <article class="command-item" data-search="/antiraid włącza lub wyłącza ochronę anti-raid. ">
+                <div class="command-item-top"><span class="command-name">/antiraid</span></div>
+                <p>Włącza lub wyłącza ochronę Anti-Raid.</p>
+              </article>
+              <article class="command-item" data-search="/warn dodaje ostrzeżenie użytkownikowi. ">
+                <div class="command-item-top"><span class="command-name">/warn</span></div>
+                <p>Dodaje ostrzeżenie użytkownikowi.</p>
+              </article>
+              <article class="command-item" data-search="/warnings pokazuje ostrzeżenia użytkownika. ">
+                <div class="command-item-top"><span class="command-name">/warnings</span></div>
+                <p>Pokazuje ostrzeżenia użytkownika.</p>
+              </article>
+              <article class="command-item" data-search="/modlogs wyświetla historię moderacji użytkownika. ">
+                <div class="command-item-top"><span class="command-name">/modlogs</span></div>
+                <p>Wyświetla historię moderacji użytkownika.</p>
+              </article>
+              <article class="command-item" data-search="/clear usuwa wiadomości z aktualnego kanału. ">
+                <div class="command-item-top"><span class="command-name">/clear</span></div>
+                <p>Usuwa wiadomości z aktualnego kanału.</p>
+              </article>
+              <article class="command-item" data-search="/lock blokuje pisanie na aktualnym kanale. ">
+                <div class="command-item-top"><span class="command-name">/lock</span></div>
+                <p>Blokuje pisanie na aktualnym kanale.</p>
+              </article>
+              <article class="command-item" data-search="/unlock odblokowuje pisanie na aktualnym kanale. ">
+                <div class="command-item-top"><span class="command-name">/unlock</span></div>
+                <p>Odblokowuje pisanie na aktualnym kanale.</p>
+              </article>
+              <article class="command-item" data-search="/slowmode ustawia tryb wolnego pisania na kanale. ">
+                <div class="command-item-top"><span class="command-name">/slowmode</span></div>
+                <p>Ustawia tryb wolnego pisania na kanale.</p>
+              </article>
+              <article class="command-item" data-search="/lockdiscord blokuje wysyłanie wiadomości na kanałach tekstowych serwera. ">
+                <div class="command-item-top"><span class="command-name">/lockdiscord</span></div>
+                <p>Blokuje wysyłanie wiadomości na kanałach tekstowych serwera.</p>
+              </article>
+              <article class="command-item" data-search="/unlockdiscord przywraca zapisane uprawnienia kanałów. ">
+                <div class="command-item-top"><span class="command-name">/unlockdiscord</span></div>
+                <p>Przywraca zapisane uprawnienia kanałów.</p>
+              </article>
+          </div>
+        </section>
+        <section class="command-group" data-category="4">
+          <h3>Wyzwania i zabawa</h3>
+          <div class="command-grid">
+            
+              <article class="command-item" data-search="/wyzwanie stworz tworzy nowe wyzwanie. ">
+                <div class="command-item-top"><span class="command-name">/wyzwanie stworz</span></div>
+                <p>Tworzy nowe wyzwanie.</p>
+              </article>
+              <article class="command-item" data-search="/wyzwanie postep pokazuje postęp użytkownika w wyzwaniu. ">
+                <div class="command-item-top"><span class="command-name">/wyzwanie postep</span></div>
+                <p>Pokazuje postęp użytkownika w wyzwaniu.</p>
+              </article>
+              <article class="command-item" data-search="/wyzwanie lista wyświetla aktywne wyzwania. ">
+                <div class="command-item-top"><span class="command-name">/wyzwanie lista</span></div>
+                <p>Wyświetla aktywne wyzwania.</p>
+              </article>
+              <article class="command-item" data-search="/wyzwanie zakoncz kończy wyzwanie. ">
+                <div class="command-item-top"><span class="command-name">/wyzwanie zakoncz</span></div>
+                <p>Kończy wyzwanie.</p>
+              </article>
+              <article class="command-item" data-search="/zabawa tworzy strefę zabawy z automatycznymi grami. ">
+                <div class="command-item-top"><span class="command-name">/zabawa</span></div>
+                <p>Tworzy strefę zabawy z automatycznymi grami.</p>
+              </article>
+          </div>
+        </section>
+        <section class="command-group" data-category="5">
+          <h3>Odznaki</h3>
+          <div class="command-grid">
+            
+              <article class="command-item" data-search="/odznaka-utworz tworzy nową odznakę na serwerze. ">
+                <div class="command-item-top"><span class="command-name">/odznaka-utworz</span></div>
+                <p>Tworzy nową odznakę na serwerze.</p>
+              </article>
+              <article class="command-item" data-search="/odznaka-nadaj ręcznie nadaje użytkownikowi wybraną odznakę. ">
+                <div class="command-item-top"><span class="command-name">/odznaka-nadaj</span></div>
+                <p>Ręcznie nadaje użytkownikowi wybraną odznakę.</p>
+              </article>
+              <article class="command-item" data-search="/odznaki pokazuje odznaki dostępne na serwerze. ">
+                <div class="command-item-top"><span class="command-name">/odznaki</span></div>
+                <p>Pokazuje odznaki dostępne na serwerze.</p>
+              </article>
+              <article class="command-item" data-search="/moje-odznaki pokazuje odznaki zdobyte przez użytkownika. ">
+                <div class="command-item-top"><span class="command-name">/moje-odznaki</span></div>
+                <p>Pokazuje odznaki zdobyte przez użytkownika.</p>
+              </article>
+              <article class="command-item" data-search="/odznaka-usun usuwa odznakę z serwera. ">
+                <div class="command-item-top"><span class="command-name">/odznaka-usun</span></div>
+                <p>Usuwa odznakę z serwera.</p>
+              </article>
+          </div>
+        </section>
+      </div>
+      <div class="command-empty" id="commandEmpty">Nie znaleziono komend pasujących do wyszukiwania.</div>
+      <div class="commands-count">43 pozycji na liście</div>
+      <div class="commands-note">
+        <strong>Ważne informacje o uprawnieniach</strong><br>
+        Do używania komend slash wymagane jest kanałowe uprawnienie Discord „Używanie komend aplikacji” (Use Application Commands). Poszczególne komendy mogą dodatkowo wymagać uprawnień administratora lub moderacyjnych. Komendy <strong>/start</strong> i <strong>/usuntest</strong> wymagają uprawnień administratora. Po wpisaniu znaku <strong>/</strong> na serwerze Discord wyświetla dostępne opcje i wymagane pola danej komendy.
+      </div>
+    </section>
+
+
 </main>
 
 <footer>
@@ -727,6 +984,41 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".reveal").forEach(element => {
     observer.observe(element);
 });
+
+/* COMMAND SEARCH AND FILTERS */
+(() => {
+  const search = document.getElementById("commandSearch");
+  const filters = document.getElementById("commandFilters");
+  const groups = [...document.querySelectorAll(".command-group")];
+  const empty = document.getElementById("commandEmpty");
+  if (!search || !filters) return;
+  let activeFilter = "all";
+  const update = () => {
+    const term = search.value.trim().toLocaleLowerCase("pl");
+    let visibleTotal = 0;
+    groups.forEach(group => {
+      const categoryMatch = activeFilter === "all" || group.dataset.category === activeFilter;
+      let groupCount = 0;
+      group.querySelectorAll(".command-item").forEach(item => {
+        const match = categoryMatch && item.dataset.search.includes(term);
+        item.hidden = !match;
+        if (match) groupCount++;
+      });
+      group.hidden = groupCount === 0;
+      visibleTotal += groupCount;
+    });
+    empty.style.display = visibleTotal ? "none" : "block";
+  };
+  filters.addEventListener("click", event => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+    activeFilter = button.dataset.filter;
+    filters.querySelectorAll(".command-filter").forEach(item => item.classList.toggle("active", item === button));
+    update();
+  });
+  search.addEventListener("input", update);
+})();
+
 </script>
 
 </body>
