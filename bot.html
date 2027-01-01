@@ -433,6 +433,23 @@ main {
     transform: scale(.96);
 }
 
+.invite-button-locked,
+.invite-button-locked:hover,
+.invite-button-locked:active {
+    background: #45454d;
+    color: #c8c8ce;
+    border: 1px solid #5b5b64;
+    box-shadow: none;
+    filter: none;
+    transform: none;
+    cursor: not-allowed;
+    opacity: .9;
+}
+
+.invite-button-locked::after {
+    display: none;
+}
+
 .invite-button::after {
     content: "";
     position: absolute;
@@ -669,12 +686,9 @@ footer {
             <div class="feature">Bezpieczeństwo</div>
         </div>
 
-        <a class="invite-button"
-           href="https://discord.com/oauth2/authorize?client_id=1573052766413127983&permissions=8&integration_type=0&scope=bot+applications.commands"
-           target="_blank"
-           rel="noopener noreferrer">
-            DODAJ SHEDOWBOTA DO DISCORDA
-        </a>
+        <button class="invite-button invite-button-locked" type="button" disabled aria-disabled="true" title="Dodawanie bota jest tymczasowo zablokowane">
+            <span aria-hidden="true">🔒</span> DODAWANIE SHEDOWBOTA ZABLOKOWANE
+        </button>
 
         <a class="invite-button"
            href="https://discord.gg/Cx3YRKcnr"
